@@ -90,3 +90,14 @@ Workflow GitHub Actions akan otomatis menjalankan training model setiap kali ada
 
 **Author**: Muhammad Fatih Al Fawwaz  
 **Project**: Final Submission - Machine Learning System dan Monitoring Learning
+
+### Menjalankan retraining
+
+Workflow **Basic Training** berjalan setiap kali ada push dan dapat dijalankan manual melalui Actions → Basic Training → Run workflow. Workflow memasang dependensi pada Python 3.12.7, menjalankan `mlflow run MLProject --env-manager local`, dan memeriksa run serta model yang dihasilkan. Hasil MLflow dapat diunduh sebagai artifact `mlflow-run` pada halaman run GitHub Actions.
+
+Untuk menjalankan secara lokal dari root repository:
+
+```bash
+python -m pip install -r MLProject/requirements.txt
+mlflow run MLProject --env-manager local --experiment-name Basic_Submission_Cancer
+```

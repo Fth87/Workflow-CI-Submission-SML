@@ -25,7 +25,7 @@ X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_
 # Autolog akan otomatis mencatat semua parameter, metrik, dan model
 mlflow.sklearn.autolog() 
 
-model = RandomForestClassifier(n_estimators=n_estimators, max_depth=max_depth)
+model = RandomForestClassifier(n_estimators=n_estimators, max_depth=max_depth, random_state=42)
 model.fit(X_train, y_train)
 
 # Evaluasi model
